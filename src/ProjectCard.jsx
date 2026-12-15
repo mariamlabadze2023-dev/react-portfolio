@@ -1,14 +1,16 @@
-function ProjectCard({ title, description, technologies }) {
+function ProjectCard({ index, title, description, technologies }) {
     return (
-        <div className="project-card">
-            <div className="project-card-content">
+        <article className="project-card">
+            <div className="project-card-top">
+                <span className="project-number">0{index}</span>
                 <h3>{title}</h3>
                 <p>{description}</p>
             </div>
+
             <div className="project-tech">
                 {Array.isArray(technologies) ? (
-                    technologies.map((tech, index) => (
-                        <span key={index} className="tech-badge">
+                    technologies.map((tech) => (
+                        <span key={tech} className="tech-badge">
                             {tech}
                         </span>
                     ))
@@ -16,7 +18,7 @@ function ProjectCard({ title, description, technologies }) {
                     <span className="tech-badge">{technologies}</span>
                 )}
             </div>
-        </div>
+        </article>
     )
 }
 
