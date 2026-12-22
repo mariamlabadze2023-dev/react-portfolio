@@ -46,6 +46,12 @@ function Header() {
                         <Link to="/#projects" onClick={closeMenu}>
                             Projects
                         </Link>
+                        <NavLink to="/todos" onClick={closeMenu}>
+                            To-Do
+                        </NavLink>
+                        <Link to="/#assistant" onClick={closeMenu}>
+                            AI Assistant
+                        </Link>
                         <Link to="/#contact" onClick={closeMenu}>
                             Contact
                         </Link>

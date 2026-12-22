@@ -1,15 +1,32 @@
 import axios from 'axios'
 
+const rawEnvUrl = (import.meta.env.VITE_API_URL || '').trim()
+const devFallback = import.meta.env.DEV ? 'http://localhost:3000/api' : ''
+
+const normalizeApiUrl = (url) => {
+    if (!url) return ''
+    const clean = url.replace(/\/+$/, '')
+    return clean.endsWith('/api') ? clean : `${clean}/api`
+}
+
+const API_BASE_URL = normalizeApiUrl(rawEnvUrl || devFallback)
+
 const api = axios.create({
-    baseURL: 'http://localhost:3000/api',
+    baseURL: API_BASE_URL,
     headers: {
         'Content-Type': 'application/json'
     }
 })
 
-// Automatically attach JWT Bearer token to every outgoing request
+// Automatically attach JWT Bearer token and verify API baseURL is configured
 api.interceptors.request.use(
     (config) => {
+        if (!API_BASE_URL) {
+            return Promise.reject(
+                new Error('VITE_API_URL is not configured for production.')
+            )
+        }
+
         const token = localStorage.getItem('token')
         if (token) {
             config.headers.Authorization = `Bearer ${token}`
