@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import api from '../api/axios'
+import api, { getApiErrorMessage } from '../api/axios'
 
 const QUICK_PROMPTS = [
     "What projects has Mariam built?",
@@ -26,11 +26,12 @@ function PortfolioAssistant() {
             const response = await api.post('/ai/ask', { prompt: cleanQuestion })
             setAnswer(response.data?.answer || '')
         } catch (err) {
-            const message =
-                err.response?.data?.message ||
-                err.message ||
-                'Unable to reach the AI Assistant right now. Please try again.'
-            setError(message)
+            setError(
+                getApiErrorMessage(
+                    err,
+                    'Unable to reach the AI Assistant right now. Please try again.'
+                )
+            )
         } finally {
             setLoading(false)
         }

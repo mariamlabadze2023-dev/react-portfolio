@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import api from './api/axios'
+import api, { getApiErrorMessage } from './api/axios'
 
 function Todos() {
     const [todos, setTodos] = useState([])
@@ -20,11 +20,12 @@ function Todos() {
                 const response = await api.get('/todos')
                 setTodos(Array.isArray(response.data) ? response.data : [])
             } catch (err) {
-                const message =
-                    err.response?.data?.message ||
-                    err.message ||
-                    'Failed to load tasks. Please make sure the backend server is running.'
-                setError(message)
+                setError(
+                    getApiErrorMessage(
+                        err,
+                        'Failed to load tasks. Please make sure the backend server is running.'
+                    )
+                )
             } finally {
                 setIsLoading(false)
             }
@@ -53,11 +54,9 @@ function Todos() {
             setNewTitle('')
             setSearchQuery('')
         } catch (err) {
-            const message =
-                err.response?.data?.message ||
-                err.message ||
-                'Failed to create task. Please try again.'
-            setError(message)
+            setError(
+                getApiErrorMessage(err, 'Failed to create task. Please try again.')
+            )
         } finally {
             setIsAdding(false)
         }
@@ -74,9 +73,7 @@ function Todos() {
                 prev.map((item) => (item._id === todo._id ? response.data : item))
             )
         } catch (err) {
-            const message =
-                err.response?.data?.message || 'Failed to update task status.'
-            setError(message)
+            setError(getApiErrorMessage(err, 'Failed to update task status.'))
         } finally {
             setBusyId('')
         }
@@ -91,10 +88,12 @@ function Todos() {
                 prev.map((item) => (item._id === todoId ? response.data : item))
             )
         } catch (err) {
-            const message =
-                err.response?.data?.message ||
-                'Failed to generate AI description for this task.'
-            setError(message)
+            setError(
+                getApiErrorMessage(
+                    err,
+                    'Failed to generate AI description for this task.'
+                )
+            )
         } finally {
             setBusyId('')
         }
@@ -107,9 +106,7 @@ function Todos() {
             await api.delete(`/todos/${todoId}`)
             setTodos((prev) => prev.filter((item) => item._id !== todoId))
         } catch (err) {
-            const message =
-                err.response?.data?.message || 'Failed to delete task.'
-            setError(message)
+            setError(getApiErrorMessage(err, 'Failed to delete task.'))
         } finally {
             setBusyId('')
         }

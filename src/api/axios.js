@@ -49,4 +49,17 @@ api.interceptors.response.use(
     }
 )
 
+export const getApiErrorMessage = (error, fallbackMessage) => {
+    if (error.response?.data?.message) {
+        return error.response.data.message
+    }
+
+    if (!error.response && (error.code === 'ERR_NETWORK' || error.message === 'Network Error')) {
+        const target = API_BASE_URL || 'VITE_API_URL is not set'
+        return `Cannot reach the backend API (${target}). Make sure the backend server is running and CORS allows ${window.location.origin}.`
+    }
+
+    return error.message || fallbackMessage
+}
+
 export default api
